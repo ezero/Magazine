@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro URE - Escrituras Públicas sobre Herencias</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --success: #10b981;
+            --danger: #ef4444;
+            --radius: 12px;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            background: var(--card-bg);
+            padding: 24px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #2e7d32;
+            /* Shaded green */
+            text-shadow:
+                -1px -1px 0 #000,
+                1px -1px 0 #000,
+                -1px 1px 0 #000,
+                1px 1px 0 #000,
+                2px 2px 4px rgba(0, 0, 0, 0.3);
+            letter-spacing: -0.5px;
+            margin: 0;
+        }
+
+        .stats {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .stat-item {
+            font-size: 0.9rem;
+            background: #f1f5f9;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 24px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 24px;
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-main);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        .grid-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: white;
+            background-color: var(--success);
+            padding: 6px 14px;
+            border-radius: 6px;
+            text-transform: uppercase;
+            display: inline-block;
+            width: fit-content;
+            max-width: 100%;
+            margin-bottom: 4px;
+            word-break: break-word;
+            line-height: 1.2;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            transition: all 0.2s;
+            box-sizing: border-box;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        .beneficiary-section {
+            grid-column: 1 / -1;
+            background: #fcfcfd;
+            border: 1px dashed var(--border-color);
+            padding: 20px;
+            border-radius: var(--radius);
+            margin-top: 10px;
+        }
+
+        .beneficiary-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto;
+            gap: 15px;
+            margin-bottom: 10px;
+            align-items: flex-end;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            opacity: 0.9;
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            opacity: 0.9;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+        }
+
+        .btn-outline:hover {
+            background: #f1f5f9;
+        }
+
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 0.8rem;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+
+        th {
+            background: #f8fafc;
+            text-align: left;
+            padding: 12px 16px;
+            font-weight: 600;
+            color: var(--text-muted);
+            border-bottom: 2px solid var(--border-color);
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-main);
+        }
+
+        tr:hover {
+            background: #fcfcfd;
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .toolbar {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .export-settings {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            margin-bottom: 15px;
+            background: #eef2ff;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 12px 24px;
+            border-radius: 8px;
+            color: white;
+            font-weight: 500;
+            transform: translateY(100px);
+            transition: transform 0.3s;
+            z-index: 2000;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+        }
+
+        .toast-success {
+            background: var(--success);
+        }
+
+        .toast-error {
+            background: var(--danger);
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .grid-form {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+                padding: 15px;
+            }
+
+            .stats {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .grid-form {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            .card {
+                padding: 15px;
+            }
+
+            .beneficiary-section {
+                padding: 15px;
+            }
+
+            .beneficiary-row {
+                grid-template-columns: 1fr;
+                gap: 10px;
+                border: 1px solid var(--border-color);
+                padding: 12px;
+                border-radius: 8px;
+                background: white;
+            }
+
+            .beneficiary-row .btn-danger {
+                width: fit-content;
+                align-self: flex-end;
+            }
+
+            /* Responsive table */
+            .table-container {
+                margin: 0 -15px;
+            }
+
+            table {
+                font-size: 0.75rem;
+            }
+
+            th,
+            td {
+                padding: 8px 10px;
+            }
+
+            .toolbar {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .btn {
+                width: 100%;
+            }
+
+            .stats {
+                flex-direction: column;
+            }
+
+            .actions {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .actions .btn {
+                width: 100%;
+            }
+
+            label {
+                padding: 4px 10px;
+                font-size: 0.7rem;
+            }
+
+            .card-title {
+                font-size: 1.1rem;
+            }
+
+            input,
+            select,
+            textarea {
+                font-size: 16px;
+                /* Prevents auto-zoom on iOS */
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <header>
+            <div>
+                <h1>Registro de Escrituras Públicas (URE)</h1>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Decreto Departamental Nº 5321 - Herencias</p>
+            </div>
+            <div class="stats">
+                <div class="stat-item">Registros: <span id="total-count">0</span></div>
+                <button class="btn btn-outline" onclick="toggleSettings()">⚙️ Configuración Exportación</button>
+            </div>
+        </header>
+
+        <div class="card" id="form-container">
+            <div class="card-title">📝 Nuevo Registro</div>
+            <form id="ure-form">
+                <div class="grid-form">
+                    <input type="hidden" id="record-id">
+
+                    <div class="form-group">
+                        <label>Municipio</label>
+                        <input type="text" id="municipio" required value="MIZQUE">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Número de Notaría</label>
+                        <input type="number" id="notaria-num" required value="2">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Nombre de la Notaría o Notario</label>
+                        <input type="text" id="notario-nombre" required value="PRIMO MENDOZA VILLCA">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Número de Escritura / Formulario</label>
+                        <input type="text" id="escritura-num" required placeholder="Ej: 307/2025">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Fecha de Escritura</label>
+                        <input type="date" id="escritura-fecha" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Naturaleza de la Escritura</label>
+                        <select id="naturaleza" required onchange="toggleNaturalezaManual()">
+                            <option value="">Seleccione...</option>
+                            <option value="PROCESO SUCESORIO SIN TESTAMENTO Y ACEPTACION DE HERENCIA">PROCESO SUCESORIO
+                                SIN TESTAMENTO Y ACEPTACION DE HERENCIA</option>
+                            <option value="ACEPTACION DE HERENCIA">ACEPTACION DE HERENCIA</option>
+                            <option value="OTROS">OTROS</option>
+                        </select>
+                        <input type="text" id="naturaleza-manual" placeholder="Especifique..."
+                            style="display: none; margin-top: 8px;">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Nombre del Cedente</label>
+                        <input type="text" id="cedente-nombre" placeholder="Nombre o Razón Social">
+                    </div>
+
+                    <div class="form-group">
+                        <label>CI / NIT del Cedente</label>
+                        <input type="text" id="cedente-id" placeholder="Ej: 8739669">
+                    </div>
+
+                    <div class="beneficiary-section">
+                        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px;">
+                            <label style="margin-bottom: 0;">Beneficiarios de la Transmisión Gratuita</label>
+                            <button type="button" class="btn btn-sm btn-success"
+                                style="border-radius: 50%; width: 24px; height: 24px; padding: 0; font-weight: bold; font-size: 1.1rem; line-height: 1;"
+                                onclick="addBeneficiaryRow()" title="Agregar Beneficiario">+</button>
+                        </div>
+                        <div id="beneficiaries-list">
+                            <!-- Dynamic rows here -->
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Tipo de Bien</label>
+                        <select id="tipo-bien" onchange="toggleTipoBienManual()">
+                            <option value="">Seleccione...</option>
+                            <option value="INMUEBLE">INMUEBLE</option>
+                            <option value="VEHICULO">VEHICULO</option>
+                            <option value="MUEBLE">MUEBLE</option>
+                            <option value="OTRO">OTRO</option>
+                        </select>
+                        <input type="text" id="tipo-bien-manual" placeholder="Especifique tipo..."
+                            style="display: none; margin-top: 8px;">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Registro del Bien</label>
+                        <input type="text" id="registro-bien" placeholder="Ej: Folio Real, Placa, etc.">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Tipo de Formulario</label>
+                        <input type="text" id="tipo-formulario" placeholder="Ej: 430">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Número de Orden</label>
+                        <input type="text" id="orden-num">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Monto Pagado (Bs.)</label>
+                        <input type="number" id="monto" step="0.01">
+                    </div>
+
+                    <div class="form-group" style="grid-column: 1 / -1;">
+                        <label>Observaciones</label>
+                        <textarea id="observaciones" rows="2"></textarea>
+                    </div>
+                </div>
+
+                <div style="margin-top: 24px; display: flex; gap: 12px; justify-content: flex-end; flex-wrap: wrap;">
+                    <button type="button" class="btn btn-outline" onclick="resetForm()">❌ Cancelar</button>
+                    <button type="submit" class="btn btn-primary" id="submit-btn">💾 Guardar Registro</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="card">
+            <div class="card-title">📋 Registros Guardados</div>
+
+            <div class="export-settings" id="export-settings-panel" style="display: none;">
+                <div class="form-group">
+                    <label>Mes para Exportación</label>
+                    <select id="export-month">
+                        <option value="Enero">Enero</option>
+                        <option value="Febrero">Febrero</option>
+                        <option value="Marzo">Marzo</option>
+                        <option value="Abril">Abril</option>
+                        <option value="Mayo">Mayo</option>
+                        <option value="Junio">Junio</option>
+                        <option value="Julio">Julio</option>
+                        <option value="Agosto">Agosto</option>
+                        <option value="Septiembre">Septiembre</option>
+                        <option value="Octubre">Octubre</option>
+                        <option value="Noviembre">Noviembre</option>
+                        <option value="Diciembre">Diciembre</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Año</label>
+                    <input type="number" id="export-year" value="2025">
+                </div>
+            </div>
+
+            <div class="toolbar">
+                <button class="btn btn-success" onclick="exportData('csv')">📂 Exportar CSV</button>
+                <button class="btn btn-success" onclick="exportData('txt')">📄 Exportar TXT</button>
+                <button class="btn btn-outline" onclick="importCSV()">📥 Cargar CSV</button>
+                <button class="btn btn-danger" style="margin-left: auto;" onclick="clearAllData()">🗑️ Limpiar
+                    Todo</button>
+            </div>
+
+            <div class="table-container">
+                <table id="records-table">
+                    <thead>
+                        <tr>
+                            <th>Notaría</th>
+                            <th>Escritura</th>
+                            <th>Fecha</th>
+                            <th>Cedente</th>
+                            <th>Beneficiario(s)</th>
+                            <th>Bien</th>
+                            <th>Monto</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="records-body">
+                        <!-- Loaded dynamically -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script>
+        // --- Data Persistence (IndexedDB) ---
+        const DB_NAME = 'URE_Database';
+        const STORE_NAME = 'records';
+        let db;
+
+        function initDB() {
+            return new Promise((resolve, reject) => {
+                const request = indexedDB.open(DB_NAME, 1);
+                request.onupgradeneeded = (e) => {
+                    const db = e.target.result;
+                    if (!db.objectStoreNames.contains(STORE_NAME)) {
+                        db.createObjectStore(STORE_NAME, { keyPath: 'id', autoIncrement: true });
+                    }
+                };
+                request.onsuccess = (e) => {
+                    db = e.target.result;
+                    resolve();
+                };
+                request.onerror = (e) => reject(e.target.error);
+            });
+        }
+
+        async function saveRecord(record) {
+            return new Promise((resolve, reject) => {
+                const transaction = db.transaction([STORE_NAME], 'readwrite');
+                const store = transaction.objectStore(STORE_NAME);
+                const request = record.id ? store.put(record) : store.add(record);
+                request.onsuccess = () => resolve(request.result);
+                request.onerror = (e) => reject(e.target.error);
+            });
+        }
+
+        async function getAllRecords() {
+            return new Promise((resolve, reject) => {
+                const transaction = db.transaction([STORE_NAME], 'readonly');
+                const store = transaction.objectStore(STORE_NAME);
+                const request = store.getAll();
+                request.onsuccess = () => resolve(request.result);
+                request.onerror = (e) => reject(e.target.error);
+            });
+        }
+
+        async function deleteRecord(id) {
+            return new Promise((resolve, reject) => {
+                const transaction = db.transaction([STORE_NAME], 'readwrite');
+                const store = transaction.objectStore(STORE_NAME);
+                const request = store.delete(id);
+                request.onsuccess = () => resolve();
+                request.onerror = (e) => reject(e.target.error);
+            });
+        }
+
+        async function clearDB() {
+            return new Promise((resolve, reject) => {
+                const transaction = db.transaction([STORE_NAME], 'readwrite');
+                const store = transaction.objectStore(STORE_NAME);
+                const request = store.clear();
+                request.onsuccess = () => resolve();
+                request.onerror = (e) => reject(e.target.error);
+            });
+        }
+
+        // --- UI Logic ---
+        let records = [];
+
+        async function refreshTable() {
+            records = await getAllRecords();
+            const tbody = document.getElementById('records-body');
+            tbody.innerHTML = '';
+
+            records.forEach(repo => {
+                const tr = document.createElement('tr');
+
+                // Join beneficiaries names for display
+                const bNames = repo.beneficiaries.map(b => b.nombre).join(', ');
+
+                tr.innerHTML = `
+                <td>${repo.notariaNum} - ${repo.municipio}</td>
+                <td>${repo.escrituraNum}</td>
+                <td>${repo.escrituraFecha}</td>
+                <td>${repo.cedenteNombre}</td>
+                <td><small>${bNames}</small></td>
+                <td>${repo.tipoBien || '-'}</td>
+                <td>Bs. ${repo.monto || '0.00'}</td>
+                <td class="actions">
+                    <button class="btn btn-outline btn-sm" onclick="editRecord(${repo.id})">✏️</button>
+                    <button class="btn btn-outline btn-sm btn-danger" onclick="confirmDelete(${repo.id})">🗑️</button>
+                </td>
+            `;
+                tbody.appendChild(tr);
+            });
+
+            document.getElementById('total-count').textContent = records.length;
+        }
+
+        function addBeneficiaryRow(nombre = '', ci = '') {
+            const container = document.getElementById('beneficiaries-list');
+            const div = document.createElement('div');
+            div.className = 'beneficiary-row';
+            div.innerHTML = `
+            <div class="form-group">
+                <input type="text" class="beneficiary-name" placeholder="Nombre Completo" value="${nombre}" required>
+            </div>
+            <div class="form-group">
+                <input type="text" class="beneficiary-id" placeholder="CI / NIT" value="${ci}" required>
+            </div>
+            <button type="button" class="btn btn-danger btn-sm" onclick="this.parentElement.remove()">✕</button>
+        `;
+            container.appendChild(div);
+        }
+
+        function resetForm() {
+            document.getElementById('ure-form').reset();
+            document.getElementById('record-id').value = '';
+            document.getElementById('beneficiaries-list').innerHTML = '';
+            document.getElementById('submit-btn').innerHTML = '💾 Guardar Registro';
+            addBeneficiaryRow();
+            document.getElementById('municipio').value = 'MIZQUE';
+            document.getElementById('notaria-num').value = '2';
+            document.getElementById('notario-nombre').value = 'PRIMO MENDOZA VILLCA';
+            toggleNaturalezaManual();
+            toggleTipoBienManual();
+        }
+
+        function toggleNaturalezaManual() {
+            const select = document.getElementById('naturaleza');
+            const manual = document.getElementById('naturaleza-manual');
+            manual.style.display = select.value === 'OTROS' ? 'block' : 'none';
+        }
+
+        function toggleTipoBienManual() {
+            const select = document.getElementById('tipo-bien');
+            const manual = document.getElementById('tipo-bien-manual');
+            manual.style.display = select.value === 'OTRO' ? 'block' : 'none';
+        }
+
+        async function handleFormSubmit(e) {
+            e.preventDefault();
+
+            const beneficiaryRows = document.querySelectorAll('.beneficiary-row');
+            const beneficiaries = Array.from(beneficiaryRows).map(row => ({
+                nombre: row.querySelector('.beneficiary-name').value.trim(),
+                ci: row.querySelector('.beneficiary-id').value.trim()
+            }));
+
+            if (beneficiaries.length === 0) {
+                showToast('Debe agregar al menos un beneficiario', 'error');
+                return;
+            }
+
+            const idValue = document.getElementById('record-id').value;
+            let naturalezaVal = document.getElementById('naturaleza').value;
+            if (naturalezaVal === 'OTROS') {
+                naturalezaVal = document.getElementById('naturaleza-manual').value.trim() || 'OTROS';
+            }
+
+            let tipoBienVal = document.getElementById('tipo-bien').value;
+            if (tipoBienVal === 'OTRO') {
+                tipoBienVal = document.getElementById('tipo-bien-manual').value.trim() || 'OTRO';
+            }
+
+            const record = {
+                municipio: document.getElementById('municipio').value.trim(),
+                notariaNum: document.getElementById('notaria-num').value.trim(),
+                notarioNombre: document.getElementById('notario-nombre').value.trim(),
+                escrituraNum: document.getElementById('escritura-num').value.trim(),
+                escrituraFecha: document.getElementById('escritura-fecha').value,
+                naturaleza: naturalezaVal,
+                cedenteNombre: document.getElementById('cedente-nombre').value.trim(),
+                cedenteId: document.getElementById('cedente-id').value.trim(),
+                beneficiaries: beneficiaries,
+                tipoBien: tipoBienVal,
+                registroBien: document.getElementById('registro-bien').value.trim(),
+                tipoFormulario: document.getElementById('tipo-formulario').value.trim(),
+                ordenNum: document.getElementById('orden-num').value.trim(),
+                monto: document.getElementById('monto').value,
+                observaciones: document.getElementById('observaciones').value.trim()
+            };
+
+            if (idValue) {
+                record.id = parseInt(idValue);
+            }
+
+            try {
+                await saveRecord(record);
+                showToast(idValue ? 'Registro actualizado' : 'Registro guardado con éxito', 'success');
+                resetForm();
+                refreshTable();
+            } catch (err) {
+                console.error(err);
+                showToast('Error al guardar', 'error');
+            }
+        }
+
+        async function editRecord(id) {
+            const record = records.find(r => r.id === id);
+            if (!record) return;
+
+            document.getElementById('record-id').value = record.id;
+            document.getElementById('municipio').value = record.municipio;
+            document.getElementById('notaria-num').value = record.notariaNum;
+            document.getElementById('notario-nombre').value = record.notarioNombre;
+            document.getElementById('escritura-num').value = record.escrituraNum;
+            document.getElementById('escritura-fecha').value = record.escrituraFecha;
+
+            const selectNaturaleza = document.getElementById('naturaleza');
+            const manualNaturaleza = document.getElementById('naturaleza-manual');
+
+            const standardOptions = ["PROCESO SUCESORIO SIN TESTAMENTO Y ACEPTACION DE HERENCIA", "ACEPTACION DE HERENCIA"];
+            if (standardOptions.includes(record.naturaleza)) {
+                selectNaturaleza.value = record.naturaleza;
+                manualNaturaleza.style.display = 'none';
+            } else {
+                selectNaturaleza.value = 'OTROS';
+                manualNaturaleza.value = record.naturaleza;
+                manualNaturaleza.style.display = 'block';
+            }
+
+            document.getElementById('cedente-nombre').value = record.cedenteNombre;
+            document.getElementById('cedente-id').value = record.cedenteId;
+
+            const selectTipoBien = document.getElementById('tipo-bien');
+            const manualTipoBien = document.getElementById('tipo-bien-manual');
+            const standardBienes = ["INMUEBLE", "VEHICULO", "MUEBLE"];
+
+            if (standardBienes.includes(record.tipoBien) || !record.tipoBien) {
+                selectTipoBien.value = record.tipoBien || "";
+                manualTipoBien.style.display = 'none';
+            } else {
+                selectTipoBien.value = 'OTRO';
+                manualTipoBien.value = record.tipoBien;
+                manualTipoBien.style.display = 'block';
+            }
+
+            document.getElementById('registro-bien').value = record.registroBien;
+            document.getElementById('tipo-formulario').value = record.tipoFormulario;
+            document.getElementById('orden-num').value = record.ordenNum;
+            document.getElementById('monto').value = record.monto;
+            document.getElementById('observaciones').value = record.observaciones;
+
+            const list = document.getElementById('beneficiaries-list');
+            list.innerHTML = '';
+            record.beneficiaries.forEach(b => addBeneficiaryRow(b.nombre, b.ci));
+
+            document.getElementById('submit-btn').innerHTML = '💾 Actualizar Registro';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        async function confirmDelete(id) {
+            if (confirm('¿Está seguro de eliminar este registro?')) {
+                await deleteRecord(id);
+                showToast('Registro eliminado', 'success');
+                refreshTable();
+            }
+        }
+
+        async function clearAllData() {
+            if (confirm('¿ELIMINAR TODOS los registros? Esta acción no se puede deshacer.')) {
+                await clearDB();
+                showToast('Todos los datos han sido borrados', 'success');
+                refreshTable();
+            }
+        }
+
+        function toggleSettings() {
+            const panel = document.getElementById('export-settings-panel');
+            panel.style.display = panel.style.display === 'none' ? 'flex' : 'none';
+        }
+
+        function showToast(msg, type) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.className = `toast show toast-${type}`;
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // --- Export logic ---
+        function exportData(format) {
+            if (records.length === 0) {
+                showToast('No hay datos para exportar', 'error');
+                return;
+            }
+
+            const month = document.getElementById('export-month').value;
+            const year = document.getElementById('export-year').value;
+            const first = records[0];
+            const filename = `Notaria_${first.notariaNum}_${first.municipio}_${month}${year}.${format}`;
+
+            const lines = records.map(r => {
+                const bNames = r.beneficiaries.map(b => b.nombre).join(', ');
+                const bIds = r.beneficiaries.map(b => b.ci).join(', ');
+
+                // Format date from YYYY-MM-DD to DD/MM/YYYY
+                const dateParts = r.escrituraFecha.split('-');
+                const formattedDate = `${dateParts[2]}/${dateParts[1]}/${dateParts[0]}`;
+
+                const rowData = [
+                    r.municipio,
+                    r.notariaNum,
+                    r.notarioNombre,
+                    r.escrituraNum,
+                    formattedDate,
+                    r.naturaleza,
+                    r.cedenteNombre,
+                    r.cedenteId,
+                    bNames,
+                    bIds,
+                    r.tipoBien,
+                    r.registroBien,
+                    r.tipoFormulario,
+                    r.ordenNum,
+                    r.monto,
+                    r.observaciones
+                ];
+
+                // If TXT, pad empty values with "0"
+                if (format === 'txt') {
+                    return rowData.map(val => (val === undefined || val === null || val === '') ? '0' : val).join('|');
+                } else {
+                    return rowData.join('|');
+                }
+            });
+
+            let content = '';
+            if (format === 'csv') {
+                const headers = [
+                    "CAMPOS PARA EL LLENADO DE LA INFORMACION SEGUN DECRETO DEPARTAMENTAL Nº 5321" + "|||||||||||||||",
+                    "|||||||||||||||",
+                    "ARTICULO 5.- (Formato de la informacion a ser enviado)" + "|||||||||||||||",
+                    "|||||||||||||||",
+                    "MUNICIPIO|NUMERO DE NOTARIA|NOMBRE DE LA NOTARIA O NOTARIO DE FE PUBLICA|NUMERO DE ESCRITURA Y/O FORMULARIO UTILIZADO|FECHA DE LA ESCRITURA O DEL FORMULARIO|NATURALEZA DE LA ESCRITURA PUBLICA, DOCUMENTO RECONOCIDO Y/O EMITIDO|NOMBRE O RAZON SOCIAL DEL CEDENTE O ENAJENANTE|CEDULA DE IDENTIDAD O NIT DEL CEDENTE O ENAJENANTE|NOMBRE O RAZON SOCIAL DEL BENEFICIARIO DE LA TRANSMISION GRATUITA|CEDULA DE IDENTIDAD O NIT DEL BENEFICIARIO DE LA TRANSMISION GRATUITA|TIPO DE BIEN|REGISTRO DEL BIEN|TIPO DE FORMULARIO|NUMERO DE ORDEN|MONTO PAGADO EN Bs.|OBSERVACIONES"
+                ];
+                content = [...headers, ...lines].join('\n');
+            } else {
+                content = lines.join('\n');
+            }
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        async function importCSV() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.csv,.txt';
+            input.onchange = async (e) => {
+                const file = e.target.files[0];
+                const text = await file.text();
+                const lines = text.split('\n');
+
+                // Skip headers (find where actual data starts)
+                let dataStartIndex = -1;
+                for (let i = 0; i < lines.length; i++) {
+                    if (lines[i].includes('MUNICIPIO') && lines[i].includes('NOTARIA')) {
+                        dataStartIndex = i + 1;
+                        break;
+                    }
+                }
+
+                if (dataStartIndex === -1 || dataStartIndex >= lines.length) {
+                    showToast('Formato de archivo inválido', 'error');
+                    return;
+                }
+
+                let loaded = 0;
+                for (let i = dataStartIndex; i < lines.length; i++) {
+                    const parts = lines[i].split('|');
+                    if (parts.length < 15) continue;
+
+                    // Reconstruct beneficiaries
+                    const names = parts[8].split(', ');
+                    const ids = parts[9].split(', ');
+                    const beneficiaries = names.map((name, idx) => ({
+                        nombre: name,
+                        ci: ids[idx] || ''
+                    }));
+
+                    // Parse date DD/MM/YYYY to YYYY-MM-DD
+                    const dParts = parts[4].split('/');
+                    const isoDate = `${dParts[2]}-${dParts[1]}-${dParts[0]}`;
+
+                    const record = {
+                        municipio: parts[0],
+                        notariaNum: parts[1],
+                        notarioNombre: parts[2],
+                        escrituraNum: parts[3],
+                        escrituraFecha: isoDate,
+                        naturaleza: parts[5],
+                        cedenteNombre: parts[6],
+                        cedenteId: parts[7],
+                        beneficiaries: beneficiaries,
+                        tipoBien: parts[10],
+                        registroBien: parts[11],
+                        tipoFormulario: parts[12],
+                        ordenNum: parts[13],
+                        monto: parts[14],
+                        observaciones: parts[15] || ''
+                    };
+                    await saveRecord(record);
+                    loaded++;
+                }
+                showToast(`Se cargaron ${loaded} registros`, 'success');
+                refreshTable();
+            };
+            input.click();
+        }
+
+        // --- Initialization ---
+        window.addEventListener('load', async () => {
+            await initDB();
+            await refreshTable();
+            addBeneficiaryRow();
+
+            // Add example data if empty
+            if (records.length === 0) {
+                const exampleData = [
+                ];
+                for (const d of exampleData) await saveRecord(d);
+                await refreshTable();
+            }
+        });
+
+        document.getElementById('ure-form').addEventListener('submit', handleFormSubmit);
+
+    </script>
+
+</body>
+
+</html>
